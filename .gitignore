@@ -7,3 +7,4 @@ target/
 .agent-local/
 dist/
 .omo/
+.worktrees/
