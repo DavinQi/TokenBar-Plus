@@ -5,6 +5,7 @@ import TokenBarCore
 /// "Main" bucket for unattributed messages) ranked by cost, showing the
 /// source clients they ran under, message count, total tokens, and cost.
 struct AgentsView: View {
+    @Environment(\.appTheme) private var theme
     let report: AgentsReport?
     /// Restrict to agents that ran under any of these clients; empty = all.
     var clientIds: [String] = []
@@ -63,7 +64,7 @@ struct AgentsView: View {
                     RoundedRectangle(cornerRadius: 2)
                         .fill(.quaternary.opacity(0.5))
                     RoundedRectangle(cornerRadius: 2)
-                        .fill(Color.accentColor.opacity(0.7))
+                        .fill(theme.accentColor.opacity(0.7))
                         .frame(width: geo.size.width * CGFloat(entry.cost / maxCost))
                 }
             }
