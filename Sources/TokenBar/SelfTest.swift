@@ -769,19 +769,18 @@ enum SelfTest {
         expect(AppAppearance.current == .system, "default appearance system")
         expect(AppThemeID.current == .systemGlass, "default theme systemGlass")
 
-        // L10n: String Catalog resolves via Bundle.tokenBarResources
+        // L10n: String Catalog / xcstrings fallback via Bundle.tokenBarResources
         let enLang = L10n.tr("settings.language", locale: Locale(identifier: "en"))
-        expect(enLang == "Language" || enLang == "settings.language",
-            "l10n language key resolves or falls back")
+        expect(enLang == "Language", "l10n language key en")
         let zhLang = L10n.tr("settings.language", locale: Locale(identifier: "zh-Hans"))
-        expect(zhLang == "语言" || zhLang == "settings.language",
-            "l10n zh-Hans language key resolves or falls back")
+        expect(zhLang == "语言", "l10n language key zh-Hans")
         expect(L10n.Settings.language == "settings.language", "l10n settings.language constant")
         expect(L10n.Settings.appearance == "settings.appearance", "l10n settings.appearance constant")
         expect(L10n.App.settingsWindowTitle == "app.settings_window_title", "l10n window title constant")
         let themeEn = L10n.tr("theme.midnight", locale: Locale(identifier: "en"))
-        expect(themeEn == "Midnight" || themeEn == "theme.midnight",
-            "l10n theme.midnight resolves or falls back")
+        expect(themeEn == "Midnight", "l10n theme.midnight en")
+        let themeZh = L10n.tr("theme.midnight", locale: Locale(identifier: "zh-Hans"))
+        expect(themeZh == "午夜", "l10n theme.midnight zh-Hans")
 
         if failures > 0 {
             print("\(failures) selftest check(s) failed")
