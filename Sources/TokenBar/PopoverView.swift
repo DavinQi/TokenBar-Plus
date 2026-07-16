@@ -109,6 +109,7 @@ struct PopoverView: View {
         .animation(.easeOut(duration: 0.16), value: activeViewRaw)
         .animation(.easeOut(duration: 0.16), value: activeTab)
         .background(PopoverBackdrop().ignoresSafeArea())
+        .tokenBarChrome()
         .overlay(alignment: .bottom) { resizeHandle }
         .task { await model.load() }
         // Keyed on the year AND the client slice: a year switch, a tab switch,

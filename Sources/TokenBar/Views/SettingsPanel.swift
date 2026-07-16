@@ -36,6 +36,10 @@ struct SettingsPanel: View {
     /// Per-client Agent-limits visibility, independent of tab visibility.
     @AppStorage(ClientRegistry.limitsHiddenKey) private var limitsHiddenRaw = ""
 
+    @AppStorage(AppLanguage.storageKey) private var languageRaw = AppLanguage.system.rawValue
+    @AppStorage(AppAppearance.storageKey) private var appearanceRaw = AppAppearance.system.rawValue
+    @AppStorage(AppThemeID.storageKey) private var themeRaw = AppThemeID.systemGlass.rawValue
+
     // Drag state for client tabs reorder (scoped to this panel)
     @State private var tabsDragId: String?
     @State private var tabsOverId: String?
@@ -106,16 +110,34 @@ struct SettingsPanel: View {
             Self.orderedUnion(presentClients, knownIds), orderRaw: tabsOrderRaw)
 
         return VStack(alignment: .leading, spacing: 14) {
-            section("Menubar title") {
+            section(L10n.tr(L10n.Settings.language)) {
+                radioGroup(
+                    selection: $languageRaw,
+                    options: AppLanguage.allCases.map { ($0.rawValue, $0.settingsLabel) })
+            }
+
+            section(L10n.tr(L10n.Settings.appearance)) {
+                radioGroup(
+                    selection: $appearanceRaw,
+                    options: AppAppearance.allCases.map {
+                        ($0.rawValue, L10n.tr("settings.appearance.\($0.rawValue)"))
+                    })
+            }
+
+            section(L10n.tr(L10n.Settings.theme)) {
+                themePicker
+            }
+
+            section(L10n.tr("settings.section.menubar_title")) {
                 radioGroup(
                     selection: $trayModeRaw,
                     options: TrayMode.allCases.map { ($0.rawValue, $0.label) })
             }
 
             if AutostartService.isAvailable {
-                section("Startup") {
+                section(L10n.tr("settings.section.startup")) {
                     toggleRow(
-                        "Launch at login",
+                        L10n.tr("settings.launch_at_login"),
                         isOn: Binding(
                             get: { autostartEnabled },
                             set: { next in
@@ -126,43 +148,49 @@ struct SettingsPanel: View {
                 }
             }
 
-            section("Menubar icon") {
+            section(L10n.tr("settings.section.menubar_icon")) {
                 radioGroup(
                     selection: $animationStyle,
-                    options: [("cat", "Spinning cat"), ("parrot", "Party parrot")]
-                        + QuotaIconStyle.allCases.map { ($0.rawValue, $0.label) })
+                    options: [
+                        ("cat", L10n.tr("settings.icon.spinning_cat")),
+                        ("parrot", L10n.tr("settings.icon.party_parrot")),
+                    ] + QuotaIconStyle.allCases.map { ($0.rawValue, $0.label) })
                 if isAnimatedStyle {
-                    toggleRow("Animate based on token usage", isOn: $animateTray)
-                    hint("Spins faster as the live token rate climbs (idle 2 fps, 1M tokens/min tops out at 40 fps).")
+                    toggleRow(L10n.tr("settings.animate_tray"), isOn: $animateTray)
+                    hint(L10n.tr("settings.hint.animate_tray"))
                 } else {
                     radioGroup(
                         selection: $iconColoringRaw,
                         options: IconColoring.allCases.map { ($0.rawValue, $0.label) })
-                    hint("Gauge icons drain as the selected quota window empties. \"Color on warning only\" stays monochrome until under 25% left (amber) and 10% (red), like the battery icon.")
+                    hint(L10n.tr("settings.hint.icon_coloring"))
                 }
             }
 
-            section("Quota source") {
+            section(L10n.tr("settings.section.quota_source")) {
                 radioGroup(selection: $quotaSource, options: quotaSourceOptions)
-                hint("Feeds the gauge icons and the \"Quota left\" title. Auto follows whichever window is closest to running out.")
+                hint(L10n.tr("settings.hint.quota_source"))
             }
 
-            section("Agent limits") {
-                toggleRow("Show Agent limits card", isOn: $limitsEnabled)
-                hint("Off hides the Agent-limits quota card everywhere — the Overview summary, every client's own tab, and this preview. Cost/token data is unaffected.")
+            section(L10n.tr("settings.section.agent_limits")) {
+                toggleRow(L10n.tr("settings.show_agent_limits"), isOn: $limitsEnabled)
+                hint(L10n.tr("settings.hint.show_agent_limits"))
 
                 if limitsEnabled {
-                    toggleRow("Show as used", isOn: $limitsAsUsed)
-                    hint("On, bars count up as quota is used; off, they count down to what's left. The color always warns as quota runs low.")
+                    toggleRow(L10n.tr("settings.show_as_used"), isOn: $limitsAsUsed)
+                    hint(L10n.tr("settings.hint.show_as_used"))
                     radioGroup(
                         selection: $layoutRaw,
-                        options: LimitsLayout.allCases.map { ($0.rawValue, "Layout: \($0.rawValue.capitalized)") })
-                    hint("Full is the wide card with the pace line; Classic is the original compact layout without pace.")
+                        options: LimitsLayout.allCases.map {
+                            ($0.rawValue, "\(L10n.tr("settings.layout")): \($0.rawValue.capitalized)")
+                        })
+                    hint(L10n.tr("settings.hint.layout"))
                     if LimitsLayout(rawValue: layoutRaw) != .classic {
                         radioGroup(
                             selection: $paceModeRaw,
-                            options: PaceMode.allCases.map { ($0.rawValue, "Pace: \($0.rawValue.capitalized)") })
-                        hint("The deficit/reserve marker. Historical learns your weekly usage curve and shows run-out risk, falling back to linear until enough weeks accrue; Linear paces evenly by the clock; Off hides the marker.")
+                            options: PaceMode.allCases.map {
+                                ($0.rawValue, "\(L10n.tr("settings.pace")): \($0.rawValue.capitalized)")
+                            })
+                        hint(L10n.tr("settings.hint.pace"))
                     }
 
                     if !limitOrdered.isEmpty {
@@ -205,21 +233,21 @@ struct SettingsPanel: View {
                             }
                         }
                         .glassCard(cornerRadius: 8)
-                        hint("Hides only that client's quota card here and on its own tab — the tab and its cost/token data stay visible. Useful for accounts with no OAuth quota (e.g. Claude Console). Grayed out when the tab itself is hidden below, since a hidden tab always hides its quota card too.")
+                        hint(L10n.tr("settings.hint.limits_per_client"))
                     }
                 }
             }
 
-            section("Client tabs (top bar)") {
+            section(L10n.tr("settings.section.client_tabs")) {
                 let hiddenSet = ClientRegistry.parseIdSet(tabsHiddenRaw)
 
                 if tabsUniverse.isEmpty {
-                    Text("No clients with usage data yet.")
+                    Text(L10n.tr("settings.no_clients_yet"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Drag to set the order used by both the top tabs and the quota cards. The switch shows/hides a client's top tab (hiding also drops its quota card).")
+                        Text(L10n.tr("settings.client_tabs_drag_hint"))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
 
@@ -245,7 +273,7 @@ struct SettingsPanel: View {
                                         .font(.caption)
 
                                     if !canTab {
-                                        Text("(quota card only)")
+                                        Text(L10n.tr("settings.quota_card_only"))
                                             .font(.caption2)
                                             .foregroundStyle(.tertiary)
                                     }
@@ -295,30 +323,30 @@ struct SettingsPanel: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                hint("Present clients have a switch to show/hide their top tab — hiding also removes that client's quota card. Quota-only clients (OAuth quota, no local sessions, e.g. Antigravity) have no tab, so they appear here only to order their quota card. Drag order applies to both top tabs and quota cards.")
+                hint(L10n.tr("settings.hint.client_tabs"))
             }
 
-            section("Live trace") {
-                toggleRow("Split by agent / model", isOn: $detailedTrace)
-                hint("Affects the live-session card only: on, each agent & model gets its own row; off, rows collapse to one per app.")
+            section(L10n.tr("settings.section.live_trace")) {
+                toggleRow(L10n.tr("settings.split_trace"), isOn: $detailedTrace)
+                hint(L10n.tr("settings.hint.split_trace"))
             }
 
-            section("Popover size") {
+            section(L10n.tr("settings.section.popover_size")) {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text("Height")
+                        Text(L10n.tr("settings.height"))
                             .font(.caption)
                         Spacer()
                         Text("\(Int(popoverHeightBinding.wrappedValue.rounded())) pt")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.secondary)
                         if popoverHeight > 0 {
-                            Button("Auto") { popoverHeight = 0 }
+                            Button(L10n.tr("settings.auto")) { popoverHeight = 0 }
                                 .controlSize(.mini)
                                 .buttonStyle(.plain)
                                 .font(.caption2)
                                 .foregroundStyle(.tint)
-                                .help("Fit the height to the screen automatically")
+                                .help(L10n.tr("settings.help.auto_height"))
                         }
                     }
                     Slider(
@@ -330,41 +358,100 @@ struct SettingsPanel: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 8)
                 .glassCard(cornerRadius: 8)
-                hint("Or drag the handle at the bottom edge of the popover. Width is fixed; \"Auto\" fits about 60% of your screen height.")
+                hint(L10n.tr("settings.hint.popover_size"))
             }
 
-            section("Data refresh") {
+            section(L10n.tr("settings.section.data_refresh")) {
                 radioGroup(
                     selection: Binding(
                         get: { String(refreshIntervalMin) },
                         set: { refreshIntervalMin = Int($0) ?? 30 }),
                     options: Self.refreshIntervalOptions.map {
-                        (String($0), $0 == 60 ? "Every hour" : "Every \($0) min")
+                        (
+                            String($0),
+                            $0 == 60
+                                ? L10n.tr("settings.every_hour")
+                                : String(format: L10n.tr("settings.every_n_min"), $0)
+                        )
                     })
-                hint("How often the tray re-reads your logs. The dashboard refreshes when the popover opens; live tokens/min updates every few seconds regardless.")
+                hint(L10n.tr("settings.hint.data_refresh"))
             }
 
-            section("About") {
-                row("Version") {
+            section(L10n.tr("settings.section.about")) {
+                row(L10n.tr("settings.version")) {
                     Text(AppInfo.version)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 if UpdaterService.isAvailable {
-                    row("Check for updates") {
-                        Button("Check Now") { UpdaterService.shared.checkForUpdates() }
+                    row(L10n.tr("settings.check_for_updates")) {
+                        Button(L10n.tr("settings.check_now")) { UpdaterService.shared.checkForUpdates() }
                             .controlSize(.small)
                     }
-                    row("Receive beta updates") {
+                    row(L10n.tr("settings.receive_beta")) {
                         Toggle("", isOn: $betaUpdates)
                             .toggleStyle(.switch)
                             .controlSize(.mini)
                             .labelsHidden()
                     }
                 }
-                hint("TokenBar began as a fork of tokcat by handlecusion. Parsing & pricing come from tokscale by Junho Yeo; the menu-bar patterns reference CodexBar by Peter Steinberger; the running cat traces back to RunCat by Takuto Nakamura. MIT licensed.")
+                hint(L10n.tr("settings.hint.about"))
             }
         }
+    }
+
+    // MARK: - Theme picker
+
+    private var themePicker: some View {
+        let scheme: ColorScheme = {
+            switch AppAppearance(rawValue: appearanceRaw) ?? .system {
+            case .light: return .light
+            case .dark: return .dark
+            case .system:
+                return NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+                    ? .dark : .light
+            }
+        }()
+
+        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+            ForEach(AppThemeID.allCases) { id in
+                let tokens = AppThemeCatalog.tokens(id: id, scheme: scheme)
+                Button {
+                    themeRaw = id.rawValue
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 4) {
+                            themeSwatch(tokens.windowBackground.color)
+                            themeSwatch(tokens.cardFill.color)
+                            themeSwatch(tokens.accent.color)
+                            themeSwatch(tokens.textPrimary.color)
+                        }
+                        Text(L10n.Theme.name(id))
+                            .font(.caption2)
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                    }
+                    .padding(8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8)
+                            .strokeBorder(
+                                themeRaw == id.rawValue
+                                    ? Color.accentColor : Color.primary.opacity(0.12),
+                                lineWidth: themeRaw == id.rawValue ? 2 : 1))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func themeSwatch(_ color: Color) -> some View {
+        RoundedRectangle(cornerRadius: 3)
+            .fill(color)
+            .frame(width: 18, height: 14)
+            .overlay(
+                RoundedRectangle(cornerRadius: 3)
+                    .strokeBorder(Color.primary.opacity(0.15), lineWidth: 1))
     }
 
     private var isAnimatedStyle: Bool {
@@ -391,7 +478,7 @@ struct SettingsPanel: View {
 
     /// Auto + every window the latest quota snapshot knows about.
     private var quotaSourceOptions: [(String, String)] {
-        var options = [(QuotaResolver.auto, "Auto (tightest window)")]
+        var options = [(QuotaResolver.auto, L10n.tr("settings.quota_auto"))]
         for agent in agentUsage?.agents ?? [] where agent.error == nil {
             let name = ClientRegistry.style(agent.clientId).displayName
             for window in agent.windows {

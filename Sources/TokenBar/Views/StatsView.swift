@@ -32,17 +32,17 @@ struct StatsView: View {
 
     private var summaryCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            (Text("Your total spending is ")
+            (Text(L10n.tr("stats.spending_prefix"))
                 + Text(Format.usd(stats.totalCost)).bold().foregroundStyle(Color(hex: "#22c55e")))
                 .font(.system(size: 14))
 
             let metrics: [(label: String, value: String, accent: Bool)] = [
-                ("Total tokens", Format.compactTokens(stats.totalTokens), false),
-                ("Total spend", Format.usd(stats.totalCost), true),
-                ("Active days", String(stats.activeDays), false),
-                ("Avg / day", Format.usd(stats.averagePerDay), false),
-                ("Current streak", "\(stats.streaks.current)d", false),
-                ("Longest streak", "\(stats.streaks.longest)d", false),
+                (L10n.tr("stats.total_tokens"), Format.compactTokens(stats.totalTokens), false),
+                (L10n.tr("stats.total_spend"), Format.usd(stats.totalCost), true),
+                (L10n.tr("stats.active_days"), String(stats.activeDays), false),
+                (L10n.tr("stats.avg_per_day"), Format.usd(stats.averagePerDay), false),
+                (L10n.tr("stats.current_streak"), "\(stats.streaks.current)d", false),
+                (L10n.tr("stats.longest_streak"), "\(stats.streaks.longest)d", false),
             ]
             LazyVGrid(
                 columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: 3),
@@ -63,7 +63,7 @@ struct StatsView: View {
             VStack(alignment: .leading, spacing: 5) {
                 if let favorite {
                     HStack {
-                        Text("Favorite model")
+                        Text(L10n.tr("stats.favorite_model"))
                             .foregroundStyle(.secondary)
                         Spacer()
                         HStack(spacing: 5) {
@@ -79,7 +79,7 @@ struct StatsView: View {
                 }
                 if let bestDay = stats.bestDay {
                     HStack {
-                        Text("Best day")
+                        Text(L10n.tr("stats.best_day"))
                             .foregroundStyle(.secondary)
                         Spacer()
                         Text("\(Format.monthDay(bestDay.date)) · \(Format.usd(bestDay.cost))")

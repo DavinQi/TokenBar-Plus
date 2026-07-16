@@ -22,13 +22,13 @@ enum TrayMode: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .todayTokens: return "Today's tokens (50M)"
-        case .todayCost: return "Today's cost ($5.20)"
-        case .totalTokens: return "Total tokens (1.5B)"
-        case .totalCost: return "Total cost ($889)"
-        case .tokensPerMin: return "Tokens / min (12.4K/m)"
-        case .quotaLeft: return "Quota left (57%)"
-        case .hidden: return "Icon only"
+        case .todayTokens: return L10n.tr("tray.mode.today_tokens")
+        case .todayCost: return L10n.tr("tray.mode.today_cost")
+        case .totalTokens: return L10n.tr("tray.mode.total_tokens")
+        case .totalCost: return L10n.tr("tray.mode.total_cost")
+        case .tokensPerMin: return L10n.tr("tray.mode.tokens_per_min")
+        case .quotaLeft: return L10n.tr("tray.mode.quota_left")
+        case .hidden: return L10n.tr("tray.mode.hidden")
         }
     }
 

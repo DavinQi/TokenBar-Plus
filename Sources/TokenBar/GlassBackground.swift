@@ -2,18 +2,24 @@ import AppKit
 import SwiftUI
 
 /// Reusable backdrop for popover/panel content. Uses Liquid Glass on
-/// macOS 26+ and falls back to an `NSVisualEffectView` (.popover material,
-/// behindWindow) on older systems. Apply with `.background(GlassBackground())`.
-///
-/// Layering note: NSPopover already draws its own vibrant chrome behind the
-/// content view. We deliberately apply the material to the *content* (this
-/// view) rather than trying to strip the popover's frame view — a clear glass
-/// layer over the system chrome reads as one surface, while hacking the
-/// popover's private background view is fragile across OS releases.
+/// macOS 26+ (when the active theme prefers glass) and falls back to an
+/// `NSVisualEffectView` or solid theme fill otherwise.
 struct GlassBackground: View {
     var cornerRadius: CGFloat = 0
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
+        if theme.prefersGlass {
+            glassOrMaterial
+                .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+        } else {
+            theme.windowBackgroundColor
+                .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+        }
+    }
+
+    @ViewBuilder
+    private var glassOrMaterial: some View {
         if #available(macOS 26.0, *) {
             GlassEffectContainer {
                 Rectangle()
@@ -22,17 +28,21 @@ struct GlassBackground: View {
             }
         } else {
             VisualEffectBackground(material: .popover)
-                .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         }
     }
 }
 
-/// Popover root backdrop: HUD-grade translucency sampling what's behind the
-/// window (the .popover chrome reads nearly opaque in dark mode, burying the
-/// wallpaper blur that makes Liquid Glass cards come alive).
+/// Popover root backdrop: HUD-grade translucency for glass themes, solid
+/// window fill for solid themes.
 struct PopoverBackdrop: View {
+    @Environment(\.appTheme) private var theme
+
     var body: some View {
-        VisualEffectBackground(material: .hudWindow)
+        if theme.prefersGlass || theme.usesHudMaterial {
+            VisualEffectBackground(material: .hudWindow)
+        } else {
+            theme.windowBackgroundColor
+        }
     }
 }
 

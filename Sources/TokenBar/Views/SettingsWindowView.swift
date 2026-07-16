@@ -48,6 +48,7 @@ struct SettingsWindowView: View {
         }
         .frame(width: 685, height: 580)
         .background(PopoverBackdrop().ignoresSafeArea())
+        .tokenBarChrome()
         .task { await model.load() }
         .task { await model.pollAgentUsage() }
         .task { await model.pollTrace() }
@@ -61,11 +62,11 @@ struct SettingsWindowView: View {
 
     private var previewColumn: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Live preview — settings apply immediately.")
+            Text(L10n.tr(L10n.Settings.livePreview))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
 
-            section("Menu bar") {
+            section(L10n.tr(L10n.Settings.menuBar)) {
                 VStack(spacing: 6) {
                     MenuBarMock(
                         dark: true, graph: model.payload,
@@ -77,7 +78,7 @@ struct SettingsWindowView: View {
             }
 
             if limitsEnabled {
-                section("Agent limits card") {
+                section(L10n.tr("settings.preview.agent_limits_card")) {
                     let displayClients = ClientRegistry.displayClients(
                         present: model.stats?.presentClients ?? [],
                         hiddenRaw: tabsHiddenRaw, orderRaw: tabsOrderRaw)
@@ -88,7 +89,7 @@ struct SettingsWindowView: View {
                 }
             }
 
-            section("Live session card") {
+            section(L10n.tr("settings.preview.live_session_card")) {
                 UsageTraceCard(buckets: model.trace, windowSecs: 600, hidden: hiddenClients)
             }
         }
@@ -138,7 +139,7 @@ private struct MenuBarMock: View {
         let ink: Color = dark ? .white : .black
 
         HStack(spacing: 10) {
-            Text(dark ? "Dark" : "Light")
+            Text(dark ? L10n.tr(L10n.Settings.appearanceDark) : L10n.tr(L10n.Settings.appearanceLight))
                 .font(.caption2)
                 .foregroundStyle(ink.opacity(0.4))
             Spacer()

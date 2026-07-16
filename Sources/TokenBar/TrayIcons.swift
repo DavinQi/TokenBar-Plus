@@ -7,9 +7,9 @@ enum QuotaIconStyle: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .bars: return "Signal bars"
-        case .ring: return "Ring gauge"
-        case .popsicle: return "Melting popsicle"
+        case .bars: return L10n.tr("icon.style.bars")
+        case .ring: return L10n.tr("icon.style.ring")
+        case .popsicle: return L10n.tr("icon.style.popsicle")
         }
     }
 }
@@ -25,9 +25,9 @@ enum IconColoring: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .warningOnly: return "Color on warning only"
-        case .always: return "Always colored"
-        case .never: return "Never colored"
+        case .warningOnly: return L10n.tr("icon.coloring.warning")
+        case .always: return L10n.tr("icon.coloring.always")
+        case .never: return L10n.tr("icon.coloring.never")
         }
     }
 }

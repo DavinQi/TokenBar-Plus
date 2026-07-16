@@ -79,15 +79,15 @@ struct DailyView: View {
     var body: some View {
         let rows = self.rows
         DashCard(
-            "Daily",
+            L10n.tr("view.daily"),
             trailing: {
-                Text("\(rows.count) active day\(rows.count == 1 ? "" : "s")")
+                Text(String(format: L10n.tr("daily.active_days"), rows.count))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
         ) {
             if rows.isEmpty {
-                Text("No usage in this range")
+                Text(L10n.tr("common.no_usage"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {

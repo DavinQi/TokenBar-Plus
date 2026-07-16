@@ -10,7 +10,8 @@ struct ModelBreakdownCard: View {
     /// Restrict rows to these clients; empty = show everything.
     var clientIds: [String] = []
     let colors: ModelColorMap
-    var title = "Models"
+    /// nil uses the localized default "Models".
+    var title: String? = nil
 
     @State private var expanded = false
     @State private var hover: HoverState?
@@ -43,7 +44,7 @@ struct ModelBreakdownCard: View {
         let totalCost = rows.reduce(0) { $0 + $1.cost }
 
         DashCard(
-            title,
+            title ?? L10n.tr("models.title"),
             trailing: {
                 VStack(alignment: .trailing, spacing: 1) {
                     Text("\(rows.count) model\(rows.count == 1 ? "" : "s") · \(Format.usd(totalCost))")
@@ -58,7 +59,7 @@ struct ModelBreakdownCard: View {
             }
         ) {
             if rows.isEmpty {
-                Text("No model usage in this range")
+                Text(L10n.tr("models.empty"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {

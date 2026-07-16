@@ -77,16 +77,16 @@ struct HourlyView: View {
             : !timeline.isEmpty
 
         DashCard(
-            mode == .profile ? "Hourly rhythm" : "Hourly usage",
+            mode == .profile ? L10n.tr("hourly.rhythm") : L10n.tr("hourly.usage"),
             subtitle: subtitle(buckets: buckets, timeline: timeline, hasData: hasData),
             trailing: { modeToggle }
         ) {
             if report == nil {
-                Text("Loading…")
+                Text(L10n.tr("common.loading"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else if !hasData {
-                Text("No usage in this range")
+                Text(L10n.tr("common.no_usage"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else if mode == .profile {

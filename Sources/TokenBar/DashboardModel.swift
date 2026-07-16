@@ -8,7 +8,16 @@ import TokenBarCore
 enum AppView: String, CaseIterable {
     case overview, models, daily, hourly, stats, agents
 
-    var label: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
+    var label: String {
+        switch self {
+        case .overview: return L10n.tr("view.overview")
+        case .models: return L10n.tr("view.models")
+        case .daily: return L10n.tr("view.daily")
+        case .hourly: return L10n.tr("view.hourly")
+        case .stats: return L10n.tr("view.stats")
+        case .agents: return L10n.tr("view.agents")
+        }
+    }
 }
 
 /// Snapshot of the model's essential state, captured on each successful

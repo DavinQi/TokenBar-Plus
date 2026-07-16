@@ -27,22 +27,22 @@ struct ModelsView: View {
         let totalTokens = rows.reduce(Int64(0)) { $0.saturatingAdding($1.total) }
 
         DashCard(
-            "Models by cost",
+            L10n.tr("models.by_cost"),
             trailing: {
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text("\(rows.count) model\(rows.count == 1 ? "" : "s") · \(Format.compactTokens(totalTokens)) · \(Format.usd(totalCost))")
+                    Text("\(rows.count) · \(Format.compactTokens(totalTokens)) · \(Format.usd(totalCost))")
                         .foregroundStyle(.secondary)
                     if let updatedAt = report?.pricingUpdatedAt {
-                        Text("Prices updated \(Format.relativeTime(updatedAt))")
+                        Text("\(L10n.tr("models.prices_updated")) \(Format.relativeTime(updatedAt))")
                             .foregroundStyle(.tertiary)
-                            .help("LiteLLM pricing data; refreshes automatically about once an hour")
+                            .help(L10n.tr("models.prices_help"))
                     }
                 }
                 .font(.caption2)
             }
         ) {
             if rows.isEmpty {
-                Text("No model usage in this range")
+                Text(L10n.tr("models.empty"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {

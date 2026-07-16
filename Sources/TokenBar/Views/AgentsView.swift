@@ -17,19 +17,19 @@ struct AgentsView: View {
         let maxCost = max(rows.map(\.cost).max() ?? 1, 0.000001)
 
         DashCard(
-            "Agents by cost",
+            L10n.tr("agents.title"),
             trailing: {
-                Text("\(rows.count) agent\(rows.count == 1 ? "" : "s") · \(Format.usd(totalCost))")
+                Text("\(rows.count) · \(Format.usd(totalCost))")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
         ) {
             if report == nil {
-                Text("Loading…")
+                Text(L10n.tr("common.loading"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else if rows.isEmpty {
-                Text("No agent activity in this range")
+                Text(L10n.tr("agents.empty"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {

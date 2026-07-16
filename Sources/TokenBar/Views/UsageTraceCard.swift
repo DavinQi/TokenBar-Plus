@@ -37,7 +37,7 @@ struct UsageTraceCard: View {
                 .foregroundStyle(.tertiary)
         }) {
             if top.isEmpty {
-                Text("No activity in this window")
+                Text(L10n.tr("trace.empty"))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                     .frame(maxWidth: .infinity, alignment: .center)

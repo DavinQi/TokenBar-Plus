@@ -26,6 +26,7 @@ final class SettingsWindowController {
         if existing != nil {
             host?.rootView = AnyView(SettingsWindowView())
         }
+        window.title = L10n.tr(L10n.App.settingsWindowTitle)
         let firstShow = !window.isVisible
         // Accessory apps are never frontmost; activate or the window opens
         // behind whatever app currently has focus.
@@ -59,7 +60,7 @@ final class SettingsWindowController {
         // 1x0 at show time, which broke the centering math) — force the
         // SwiftUI fitting size up front.
         window.setContentSize(host.view.fittingSize)
-        window.title = "TokenBar Settings"
+        window.title = L10n.tr(L10n.App.settingsWindowTitle)
         window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
         // The glass backdrop runs under the title bar (the popover look);
         // scroll views inset their content via the safe area.
