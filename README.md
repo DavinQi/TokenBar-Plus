@@ -28,7 +28,7 @@ Agent**（Claude Code、Codex、Cursor、OpenCode、Gemini CLI 等）的 Token �
 费用。无 Dock 图标、无遥测、无需账号。
 
 <p align="center">
-  <img src="docs/screenshots/popover-dark.png" alt="TokenBar popover in Liquid Glass over the desktop wallpaper" width="400">
+  <img src="docs/screenshots/img.png" alt="TokenBar popover in Liquid Glass over the desktop wallpaper" width="400">
 </p>
 
 **EN.** The menu-bar title shows today's tokens, cost, live tokens/min, or **how much
@@ -71,24 +71,24 @@ _which_ agents you're looking at; a **view switch** picks _how_ that data is
 broken down — six lenses, plus the same year of usage as an orbitable 3D graph.
 
 **中文。** 点击图标打开 Liquid Glass 弹出层。上方 **App 标签** 筛选要看的 Agent；
-**视图切换** 决定数据拆分方式——六个分析视角，外加可旋转的 3D 贡献图。
+**视图切换**  这块改成了GIT代码块的风格
 
 <p align="center">
-  <img src="docs/screenshots/graph-3d.png" alt="Interactive 3D contribution graph" width="400">
+  <img src="docs/screenshots/img.png" alt="Interactive 3D contribution graph" width="400">
 </p>
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/models.png" alt="Models view" width="300"><br><sub><b>Models / 模型</b> — ranked by cost / 按费用排序</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/daily.png" alt="Daily view" width="300"><br><sub><b>Daily / 按日</b> — active days &amp; drill-down / 活跃日与下钻</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/img_1.png" alt="Models view" width="300"><br><sub><b>Models / 模型</b> — ranked by cost / 按费用排序</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/img_5.png" alt="Daily view" width="300"><br><sub><b>Daily / 按日</b> — active days &amp; drill-down / 活跃日与下钻</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/hourly.png" alt="Hourly view" width="300"><br><sub><b>Hourly / 按小时</b> — when you burn tokens / 一天内消耗时段</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/stats.png" alt="Stats view" width="300"><br><sub><b>Stats / 统计</b> — summary &amp; streaks / 汇总与连续记录</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/img_4.png" alt="Hourly view" width="300"><br><sub><b>Hourly / 按小时</b> — when you burn tokens / 一天内消耗时段</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/img_6.png" alt="Stats view" width="300"><br><sub><b>Stats / 统计</b> — summary &amp; streaks / 汇总与连续记录</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/agents.png" alt="Agents view" width="300"><br><sub><b>Agents / 子代理</b> — ranked by cost / 按费用排序</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/settings.png" alt="Settings" width="300"><br><sub><b>Settings / 设置</b> — title, icon, quota, language, theme</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/img_7.png" alt="Agents view" width="300"><br><sub><b>Agents / 子代理</b> — ranked by cost / 按费用排序</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/img_3.png" alt="Settings" width="300"><br><sub><b>Settings / 设置</b> — title, icon, quota, language, theme</sub></td>
   </tr>
 </table>
 
