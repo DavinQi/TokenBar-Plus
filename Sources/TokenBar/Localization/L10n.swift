@@ -55,7 +55,8 @@ enum L10n {
     // MARK: - xcstrings fallback (SPM resource bundle)
 
     private static let catalogLock = NSLock()
-    private static var catalogCache: [String: [String: String]]?
+    // Guarded by catalogLock; nonisolated(unsafe) satisfies Swift 6 static mutability rules.
+    nonisolated(unsafe) private static var catalogCache: [String: [String: String]]?
 
     /// Map of key → (language → value), loaded once from Localizable.xcstrings.
     private static func catalogTable() -> [String: [String: String]] {

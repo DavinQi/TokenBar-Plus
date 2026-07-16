@@ -11,7 +11,10 @@ if CommandLine.arguments.contains("--selftest") {
     SelfTest.run()
 }
 
-let app = NSApplication.shared
-let delegate = AppDelegate()
-app.delegate = delegate
-app.run()
+// NSApplication entry points start on the main thread.
+MainActor.assumeIsolated {
+    let app = NSApplication.shared
+    let delegate = AppDelegate()
+    app.delegate = delegate
+    app.run()
+}

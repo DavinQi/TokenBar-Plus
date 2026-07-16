@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Reusable backdrop for popover/panel content. Uses Liquid Glass on
-/// macOS 26+ (when the active theme prefers glass) and falls back to an
+/// macOS 26+ SDKs (when the active theme prefers glass) and falls back to an
 /// `NSVisualEffectView` or solid theme fill otherwise.
 struct GlassBackground: View {
     var cornerRadius: CGFloat = 0
@@ -20,6 +20,7 @@ struct GlassBackground: View {
 
     @ViewBuilder
     private var glassOrMaterial: some View {
+        #if TOKENBAR_LIQUID_GLASS
         if #available(macOS 26.0, *) {
             GlassEffectContainer {
                 Rectangle()
@@ -29,6 +30,9 @@ struct GlassBackground: View {
         } else {
             VisualEffectBackground(material: .popover)
         }
+        #else
+        VisualEffectBackground(material: .popover)
+        #endif
     }
 }
 

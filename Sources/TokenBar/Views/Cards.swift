@@ -10,6 +10,7 @@ struct GlassCardBackground: ViewModifier {
 
     func body(content: Content) -> some View {
         if theme.prefersGlass {
+            #if TOKENBAR_LIQUID_GLASS
             if #available(macOS 26.0, *) {
                 content
                     .background(
@@ -20,6 +21,10 @@ struct GlassCardBackground: ViewModifier {
                 content
                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius))
             }
+            #else
+            content
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius))
+            #endif
         } else {
             content
                 .background(
