@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import TokenBarCore
 
 // Logic checks for the pure TokenBarCore ports, run via `TokenBar --selftest`.
@@ -745,6 +746,28 @@ enum SelfTest {
         for (label, passed) in TBCore.envelopeContractChecks() {
             expect(passed, "envelope: \(label)")
         }
+
+        // App preferences + theme catalog
+        expect(AppLanguage.system.localeIdentifier == nil, "language system has no forced locale")
+        expect(AppLanguage.en.resolvedLocale().identifier.hasPrefix("en"), "language en resolves")
+        expect(AppLanguage.zhHans.resolvedLocale().identifier.contains("zh"), "language zh-Hans resolves")
+        expect(AppAppearance.system.forcedColorScheme == nil, "appearance system forces nothing")
+        expect(AppAppearance.dark.forcedColorScheme == .dark, "appearance dark forces dark")
+        expect(AppThemeID.allCases.count == 6, "six themes")
+        let glassDark = AppThemeCatalog.tokens(id: .systemGlass, scheme: .dark)
+        expect(glassDark.prefersGlass, "systemGlass prefers glass")
+        let midnightDark = AppThemeCatalog.tokens(id: .midnight, scheme: .dark)
+        expect(!midnightDark.prefersGlass, "midnight uses solid surfaces")
+        expect(midnightDark.accent.b > midnightDark.accent.r, "midnight accent is cool-blue biased")
+        let hcLight = AppThemeCatalog.tokens(id: .highContrast, scheme: .light)
+        expect(hcLight.borderOpacity >= 0.5, "high contrast strong border")
+        // Defaults when keys missing
+        UserDefaults.standard.removeObject(forKey: AppLanguage.storageKey)
+        UserDefaults.standard.removeObject(forKey: AppAppearance.storageKey)
+        UserDefaults.standard.removeObject(forKey: AppThemeID.storageKey)
+        expect(AppLanguage.current == .system, "default language system")
+        expect(AppAppearance.current == .system, "default appearance system")
+        expect(AppThemeID.current == .systemGlass, "default theme systemGlass")
 
         if failures > 0 {
             print("\(failures) selftest check(s) failed")
