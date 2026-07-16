@@ -1,0 +1,96 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "settings.language": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Language" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "语言" } }
+      }
+    },
+    "settings.appearance": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Appearance" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "外观" } }
+      }
+    },
+    "settings.theme": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Theme" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "主题" } }
+      }
+    },
+    "settings.appearance.system": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "跟随系统" } }
+      }
+    },
+    "settings.appearance.light": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Light" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "浅色" } }
+      }
+    },
+    "settings.appearance.dark": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Dark" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "深色" } }
+      }
+    },
+    "settings.live_preview": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Live preview — settings apply immediately." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "实时预览 — 设置立即生效。" } }
+      }
+    },
+    "settings.section.menu_bar": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Menu bar" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "菜单栏" } }
+      }
+    },
+    "app.settings_window_title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "TokenBar Settings" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "TokenBar 设置" } }
+      }
+    },
+    "theme.systemGlass": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System Glass" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "系统玻璃" } }
+      }
+    },
+    "theme.midnight": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Midnight" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "午夜" } }
+      }
+    },
+    "theme.slate": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Slate" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "石板" } }
+      }
+    },
+    "theme.forest": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Forest" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "森林" } }
+      }
+    },
+    "theme.sunset": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sunset" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "日落" } }
+      }
+    },
+    "theme.highContrast": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "High Contrast" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "高对比" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

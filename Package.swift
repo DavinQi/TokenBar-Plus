@@ -5,6 +5,7 @@ import PackageDescription
 // `swift build` must run from the repo root so the relative -L path resolves.
 let package = Package(
     name: "TokenBar",
+    defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
@@ -24,6 +25,7 @@ let package = Package(
             ],
             path: "Sources/TokenBar",
             resources: [
+                .process("Resources/Localizable.xcstrings"),
                 .copy("Resources/agent-icons"),
                 .copy("Resources/anim-cat2"),
                 .copy("Resources/anim-cat2-light"),
